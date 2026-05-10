@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KiaraYa! | Logística de Élite CDMX</title>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --oro: #D4AF37;
+            --oro-light: #F4DF4E;
+            --negro-profundo: #050505;
+            --negro-suave: #0f0f0f;
+            --blanco-hueso: #FDFDFD;
+            --gris-premium: #f0f0f0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition-slow: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.3s ease;
+        }
+
+        /* --- CONFIGURACIÓN BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { 
+            background-color: var(--blanco-hueso); 
+            color: var(--negro-profundo); 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* SCROLLBAR PERSONALIZADO */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--blanco-hueso); }
+        ::-webkit-scrollbar-thumb { background: var(--negro-profundo); border: 3px solid var(--blanco-hueso); border-radius: 10px; }
+
+        .container { width: 90%; max-width: 1400px; margin: auto; }
+
+        /* --- NAVEGACIÓN CINEMATOGRÁFICA --- */
+        header {
+            padding: 25px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 2000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition-fast);
+        }
+        header.scrolled { padding: 15px 0; background: rgba(255, 255, 255, 0.98); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 30px; 
+            font-weight: 700; 
+            color: var(--negro-profundo); 
+            text-decoration: none; 
+            position: relative;
+        }
+        .logo span { color: var(--oro); }
+        .logo::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--oro); transition: var(--transition-slow);
+        }
+        .logo:hover::after { width: 100%; }
+
+        .nav-links { display: flex; gap: 40px; list-style: none; align-items: center; }
+        .nav-links a { 
+            text-decoration: none; color: var(--negro-profundo); font-size: 11px; 
+            font-weight: 800; text-transform: uppercase; letter-spacing: 2px; 
+            transition: var(--transition-fast); opacity: 0.7;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--oro); }
+
+        /* --- SECCIÓN HERO (PARALLAX) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1512418490979-92798cedd37a?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            position: relative;
+        }
+        .hero-content { position: relative; z-index: 10; max-width: 900px; }
+        .hero-tag { 
+            display: inline-block; padding: 8px 20px; background: var(--negro-profundo); 
+            color: var(--oro); font-size: 10px; font-weight: 800; letter-spacing: 4px; 
+            text-transform: uppercase; margin-bottom: 30px; border-radius: 50px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.95; margin-bottom: 30px; font-weight: 700; }
+        .hero p { font-size: 1.2rem; font-weight: 300; color: #444; max-width: 600px; margin-bottom: 50px; border-left: 3px solid var(--oro); padding-left: 30px; }
+
+        .btn-luxury {
+            display: inline-flex; align-items: center; gap: 15px; padding: 22px 50px; 
+            background: var(--negro-profundo); color: #fff; text-decoration: none; 
+            font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 3px;
+            transition: var(--transition-slow); border: 1px solid var(--negro-profundo);
+            overflow: hidden; position: relative;
+        }
+        .btn-luxury:hover { background: transparent; color: var(--negro-profundo); box-shadow: 0 20px 40px rgba(0,0,0,0.1); transform: translateY(-5px); }
+
+        /* --- SECCIÓN NOSOTROS (DISEÑO EDITORIAL) --- */
+        .about { padding: 150px 0; background: #fff; position: relative; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+        .about-img-box { position: relative; }
+        .about-img { width: 100%; height: 600px; object-fit: cover; border-radius: 5px; }
+        .about-float { 
+            position: absolute; bottom: -50px; right: -50px; background: var(--oro); 
+            padding: 60px; color: #fff; width: 300px; border-radius: 5px; box-shadow: 20px 20px 60px rgba(0,0,0,0.1);
+        }
+
+        /* --- SERVICIOS (GLASSMORPHISM) --- */
+        .services { padding: 150px 0; background: var(--gris-premium); }
+        .section-header { text-align: center; margin-bottom: 100px; }
+        .section-header span { color: var(--oro); font-weight: 800; text-transform: uppercase; letter-spacing: 5px; font-size: 11px; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-top: 20px; }
+
+        .service-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .card { 
+            background: #fff; padding: 80px 60px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.02);
+            transition: var(--transition-slow); position: relative; overflow: hidden;
+        }
+        .card:hover { transform: translateY(-20px); box-shadow: 0 40px 100px rgba(0,0,0,0.06); }
+        .card::before { 
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; 
+            background: var(--oro); transform: scaleX(0); transition: var(--transition-slow);
+        }
+        .card:hover::before { transform: scaleX(1); }
+
+        .price-circle { 
+            width: 100px; height: 100px; border: 1px solid var(--oro); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 40px;
+            font-family: 'Playfair Display', serif; font-size: 24px; color: var(--oro); font-weight: 700;
+        }
+        .card h3 { font-size: 2rem; margin-bottom: 30px; letter-spacing: -1px; }
+        .card ul { list-style: none; }
+        .card li { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; color: #666; font-size: 15px; }
+        .card li i { color: var(--oro); }
+
+        /* --- TIMELINE DE PROCESO --- */
+        .process { padding: 150px 0; background: var(--negro-profundo); color: #fff; }
+        .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 80px; }
+        .timeline-item { text-align: center; position: relative; }
+        .timeline-item i { font-size: 40px; color: var(--oro); margin-bottom: 25px; }
+        .timeline-item h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; }
+        .timeline-item p { font-size: 14px; color: #888; font-weight: 300; }
+
+        /* --- SECCIÓN "QUÉ ENVIAMOS" (GRID CREATIVO) --- */
+        .items-showcase { padding: 150px 0; background: #fff; }
+        .items-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .item-box { 
+            height: 300px; background: var(--gris-premium); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; transition: var(--transition-slow);
+            border-radius: 5px; cursor: pointer;
+        }
+        .item-box:hover { background: var(--negro-profundo); color: #fff; }
+        .item-box i { font-size: 40px; margin-bottom: 20px; color: var(--oro); }
+        .item-box span { font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; }
+
+        /* --- UBICACIÓN --- */
+        .location { padding: 150px 0; background: #fff; }
+        .location-card { 
+            display: grid; grid-template-columns: 1.2fr 0.8fr; background: var(--negro-profundo); 
+            color: #fff; border-radius: 5px; overflow: hidden;
+        }
+        .loc-info { padding: 100px; }
+        .loc-visual { 
+            background: url('https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?auto=format&fit=crop&q=80&w=1000'); 
+            background-size: cover; opacity: 0.5; grayscale: 100%;
+        }
+
+        /* --- FOOTER & WHATSAPP --- */
+        footer { padding: 100px 0; background: #fff; border-top: 1px solid #eee; text-align: center; }
+        .legal-notice { 
+            max-width: 800px; margin: 40px auto; font-size: 10px; color: #999; 
+            border: 1px solid #eee; padding: 25px; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .wa-float {
+            position: fixed; bottom: 40px; right: 40px; width: 80px; height: 80px;
+            background: #25d366; color: #fff; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 30px;
+            z-index: 1000; text-decoration: none; box-shadow: 0 20px 40px rgba(37,211,102,0.3);
+            transition: var(--transition-slow);
+        }
+        .wa-float:hover { transform: scale(1.1) rotate(15deg); }
+
+        /* --- ANIMACIONES CUSTOM --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+
+        @media (max-width: 1000px) {
+            .hero-grid, .about-grid, .service-cards, .timeline, .items-grid, .location-card { grid-template-columns: 1fr; }
+            .loc-info { padding: 50px 20px; }
+            .hero h1 { font-size: 3.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.link/6g50fz" class="wa-float floating" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header id="mainHeader">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">KIARA<span>YA!</span></a>
+                <ul class="nav-links">
+                    <li><a href="#about">Nosotros</a></li>
+                    <li><a href="#services">Servicios</a></li>
+                    <li><a href="#process">Proceso</a></li>
+                    <li><a href="#items">Envíos</a></li>
+                    <li><a href="#location">Sede</a></li>
+                </ul>
+                <a href="https://wa.link/6g50fz" class="btn-luxury" style="padding: 12px 25px;">Agendar</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="1500">
+                <span class="hero-tag">Logística de Élite CDMX</span>
+                <h1>Entregas con <br><span>Distinción.</span></h1>
+                <p>Navegamos la complejidad de la Ciudad de México para que tus paquetes lleguen con seguridad absoluta y rapidez inigualable.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="https://wa.link/6g50fz" class="btn-luxury">Enviar Ahora <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-img-box" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&q=80&w=1000" alt="Logistica" class="about-img">
+                <div class="about-float" data-aos="fade-left" data-aos-delay="300">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px;">Nuestra Visión</h3>
+                    <p style="font-size: 14px; font-weight: 300; opacity: 0.9;">Redefinir la última milla en CDMX, fusionando la infraestructura del Metro con un servicio de guante blanco.</p>
+                </div>
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <span style="color: var(--oro); font-weight: 800; letter-spacing: 5px; font-size: 11px; text-transform: uppercase;">Excelencia Operativa</span>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 3.5rem; margin: 20px 0;">Más que un envío, es un compromiso.</h2>
+                <p style="color: #666; margin-bottom: 30px;">En KiaraYa! hemos perfeccionado el arte de la entrega urbana. Entendemos el pulso de la ciudad, desde los andenes del Metro hasta diferentes residencias y establecimientos.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div>
+                        <h4 style="font-size: 2rem; color: var(--oro);">100%</h4>
+                        <p style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Efectividad CDMX</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 2rem; color: var(--oro);">24h</h4>
+                        <p style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Same Day Delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span>Soluciones Logísticas</span>
+                <h2>Tarifas Transparentes</h2>
+            </div>
+            
+            <div class="service-cards">
+                <div class="card" data-aos="flip-left" data-aos-duration="1000">
+                    <div class="price-circle">$30</div>
+                    <h3>Punto de Enlace Metro</h3>
+                    <p style="color: #888; margin-bottom: 30px;">La opción predilecta para emprendedores y ventas rápidas.</p>
+                    <ul>
+                        <li><i class="fas fa-check-double"></i> Recogida en estación acordada</li>
+                        <li><i class="fas fa-check-double"></i> Entrega el mismo día</li>
+                        <li><i class="fas fa-check-double"></i> Coordinación vía WhatsApp 24/7</li>
+                        <li><i class="fas fa-check-double"></i> Ideal para ropa y accesorios</li>
+                    </ul>
+                    <a href="https://wa.link/6g50fz" class="btn-luxury" style="margin-top: 40px; width: 100%; justify-content: center;">Seleccionar</a>
+                </div>
+
+                <div class="card" data-aos="flip-right" data-aos-duration="1000">
+                    <div class="price-circle">$60</div>
+                    <h3>Servicio Puerta a Puerta</h3>
+                    <p style="color: #888; margin-bottom: 30px;">Máximo confort y seguridad hasta el umbral de su hogar.</p>
+                    <ul>
+                        <li><i class="fas fa-check-double"></i> Recolección en su domicilio</li>
+                        <li><i class="fas fa-check-double"></i> Entrega directa personalizada</li>
+                        <li><i class="fas fa-check-double"></i> Seguimiento en tiempo real</li>
+                        <li><i class="fas fa-check-double"></i> Gestión prioritaria de paquetes</li>
+                    </ul>
+                    <a href="https://wa.link/6g50fz" class="btn-luxury" style="margin-top: 40px; width: 100%; justify-content: center;">Seleccionar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 style="color: #fff;">Cómo Operamos</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h4>01. Agenda</h4>
+                    <p>Contáctanos por WhatsApp o nuestra plataforma web.</p>
+                </div>
+                <div class="timeline-item" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>02. Coordina</h4>
+                    <p>Define los puntos de origen y destino en CDMX.</p>
+                </div>
+                <div class="timeline-item" data-aos="zoom-in" data-aos-delay="500">
+                    <i class="fas fa-credit-card"></i>
+                    <h4>03. Liquida</h4>
+                    <p>Realiza tu pago de forma segura y transparente.</p>
+                </div>
+                <div class="timeline-item" data-aos="zoom-in" data-aos-delay="700">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h4>04. Entrega</h4>
+                    <p>Tu paquete llega a su destino el mismo día.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="items" class="items-showcase">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span>Capacidades</span>
+                <h2>¿Qué puedes enviar?</h2>
+            </div>
+            <div class="items-grid">
+                <div class="item-box" data-aos="zoom-in-up" data-aos-delay="100"><i class="fas fa-tshirt"></i><span>Moda</span></div>
+                <div class="item-box" data-aos="zoom-in-up" data-aos-delay="200"><i class="fas fa-gem"></i><span>Accesorios</span></div>
+                <div class="item-box" data-aos="zoom-in-up" data-aos-delay="300"><i class="fas fa-box-open"></i><span>Paquetes</span></div>
+                <div class="item-box" data-aos="zoom-in-up" data-aos-delay="400"><i class="fas fa-user-tie"></i><span>Personales</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="location">
+        <div class="container">
+            <div class="location-card" data-aos="fade-up">
+                <div class="loc-info">
+                    <span style="color: var(--oro); font-weight: 800; letter-spacing: 5px; font-size: 11px;">Presencia Física</span>
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin: 30px 0;">Sede Central</h2>
+                    <p style="font-size: 1.2rem; font-weight: 300; margin-bottom: 40px; opacity: 0.8;">Estamos ubicados estratégicamente a unas calles del <b>Metrobús Doctor Gálvez</b>, San Ángel, CDMX.</p>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div>
+                            <h4 style="text-transform: uppercase; font-size: 12px; letter-spacing: 2px; color: var(--oro);">Lunes a Viernes</h4>
+                            <p>12:00 PM — 8:00 PM</p>
+                        </div>
+                        <div>
+                            <h4 style="text-transform: uppercase; font-size: 12px; letter-spacing: 2px; color: var(--oro);">Sábados</h4>
+                            <p>10:00 AM — 4:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="loc-visual"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="logo" style="font-size: 40px;">KIARA<span>YA!</span></a>
+            <div class="legal-notice">
+                <b>Protocolo de Seguridad:</b> Prohibido el transporte de sustancias ilícitas, armas de fuego o materiales peligrosos. KiaraYa! colabora activamente con las autoridades para mantener una red de logística segura y ética.
+            </div>
+            <p style="font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 4px; font-weight: 800;">© 2026 KiaraYa! - CDMX</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 200
+        });
+
+        // Cambio de estilo del Header al hacer Scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
